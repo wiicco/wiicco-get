@@ -62,7 +62,7 @@
       step(1, "Install Wiicco Transfer for " + names[target], how, [btn("Download for " + names[target], dl(target))]);
       if (inv && !forPhone) {
         step(2, "Open your invite", "Wiicco Transfer makes this computer's own key (it never leaves the computer) and connects." +
-          (inv.nb ? " Your invite also connects Wiicco's private network (NetBird): " + (target === "mac" ? "the app installs it for you and macOS asks for your password once." : "install NetBird when asked.") : ""),
+          (inv.nb ? " Your invite also connects Wiicco's private network (NetBird): " + (target === "mac" ? "the app installs it for you and macOS asks for your password once." : target === "windows" ? "the app installs it for you and Windows asks for permission once." : target === "linux" ? "the app installs it for you and asks for your password once." : "install NetBird when asked.") : ""),
           [btn("Open my invite", joinLink)]);
       }
     } else {
