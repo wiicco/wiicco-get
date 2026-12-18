@@ -4,7 +4,7 @@ window.WIICCO_GET = {
   // Later, when the unlisted App Store listing is approved, put that link here instead.
   iphone: "",
   // computer downloads: GitHub release assets with fixed names (publish.sh uploads them)
-  release: "https://github.com/robby1312/wiicco-get/releases/latest/download/",
+  release: "https://github.com/wiicco/wiicco-get/releases/latest/download/",
   mac: "Wiicco-Transfer-mac.dmg",
   windows: "Wiicco-Transfer-windows-amd64.zip",
   linux: "Wiicco-Transfer-linux-amd64.tar.gz",
