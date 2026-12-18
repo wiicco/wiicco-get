@@ -41,6 +41,20 @@
     s.appendChild(body); c.appendChild(s); $("steps").appendChild(c);
   }
   function dl(which) { return C[which] ? (C.release || "") + C[which] : ""; }
+  var ver = /^[0-9]+\.[0-9]+\.[0-9]+$/.test(C.version || "") ? C.version : "";
+  var when = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(C.released || "") ? C.released : "";
+  function verLine() {   // "Version 1.9.7 · released 18 Dec 2026 · checksums · all versions"
+    var p = el("p", "small ver");
+    if (!ver) { p.textContent = "Latest version"; return p; }
+    var d = when ? new Date(when + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+    p.appendChild(el("b", "", "Version " + ver));
+    if (d) p.appendChild(document.createTextNode(" · released " + d));
+    var sums = el("a", "", "checksums"); sums.href = (C.release || "") + "SHA256SUMS.txt"; sums.rel = "noopener noreferrer";
+    p.appendChild(document.createTextNode(" · ")); p.appendChild(sums);
+    if (C.releases) { var all = el("a", "", "all versions"); all.href = C.releases; all.rel = "noopener noreferrer";
+      p.appendChild(document.createTextNode(" · ")); p.appendChild(all); }
+    return p;
+  }
 
   function show(target) {
     $("steps").innerHTML = "";
@@ -59,7 +73,8 @@
       var how = target === "mac" ? "Open the download, drag Wiicco Transfer to Applications, then open it once."
               : target === "windows" ? "Unzip it somewhere permanent (for example C:\\Wiicco Transfer) and double-click wiicco-transfer.exe once."
               : "Unpack it and run ./wiicco-transfer once.";
-      step(1, "Install Wiicco Transfer for " + names[target], how, [btn("Download for " + names[target], dl(target))]);
+      step(1, "Install Wiicco Transfer " + (ver ? ver + " " : "") + "for " + names[target], how,
+        [btn("Download for " + names[target] + (ver ? " · " + ver : ""), dl(target)), verLine()]);
       if (inv && !forPhone) {
         step(2, "Open your invite", "Wiicco Transfer makes this computer's own key (it never leaves the computer) and connects." +
           (inv.nb ? " Your invite also connects Wiicco's private network (NetBird): " + (target === "mac" ? "the app installs it for you and macOS asks for your password once." : target === "windows" ? "the app installs it for you and Windows asks for permission once." : target === "linux" ? "the app installs it for you and asks for your password once." : "install NetBird when asked.") : ""),
@@ -93,4 +108,5 @@
     a.addEventListener("click", function (e) { e.preventDefault(); show(a.getAttribute("data-dl")); });
   });
   if (C.help) $("help").textContent = C.help;
+  if (ver) $("verFoot").textContent = "Wiicco Transfer " + ver + (when ? " (" + when + ")" : "") + ". The app shows its version in the Account page and in the DMG window title.";
 })();
