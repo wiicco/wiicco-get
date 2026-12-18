@@ -57,7 +57,7 @@
       }
     } else if (target === "mac" || target === "windows" || target === "linux") {
       var how = target === "mac" ? "Open the download, drag Wiicco Transfer to Applications, then open it once."
-              : target === "windows" ? "Unzip it somewhere permanent (for example C:\\Wiicco Transfer) and run Wiicco Transfer.exe once."
+              : target === "windows" ? "Unzip it somewhere permanent (for example C:\\Wiicco Transfer) and double-click wiicco-transfer.exe once."
               : "Unpack it and run ./wiicco-transfer once.";
       step(1, "Install Wiicco Transfer for " + names[target], how, [btn("Download for " + names[target], dl(target))]);
       if (inv && !forPhone) {
